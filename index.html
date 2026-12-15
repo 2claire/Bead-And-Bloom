@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Bead & Bloom | Handmade Jewellery</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #faf7f2;
+      scroll-behavior: smooth;
+    }
+    .heading { font-family: 'Playfair Display', serif; }
+    .hero {
+      background: linear-gradient(90deg, rgba(25,20,16,.72), rgba(25,20,16,.12)),
+      url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=85') center/cover;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .8s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product img { transition: transform .5s ease; }
+    .product:hover img { transform: scale(1.07); }
+    .whatsapp {
+      background: #25D366;
+      transition: .3s;
+    }
+    .whatsapp:hover {
+      background: #128C7E;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+
+<body class="text-stone-800">
+
+<!-- NAVIGATION -->
+<nav class="sticky top-0 z-50 bg-[#faf7f2]/95 backdrop-blur shadow-sm">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="#" class="heading text-2xl font-bold tracking-wide">
+      Bead <span class="text-amber-700">&</span> Bloom
+    </a>
+
+    <div class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#home" class="hover:text-amber-700">Home</a>
+      <a href="#shop" class="hover:text-amber-700">Shop</a>
+      <a href="#about" class="hover:text-amber-700">Our Story</a>
+      <a href="#contact" class="hover:text-amber-700">Contact</a>
+    </div>
+
+    <a id="navWhatsApp" href="#" target="_blank"
+       class="hidden md:block whatsapp text-white px-5 py-3 rounded-full text-sm font-semibold">
+      Chat on WhatsApp
+    </a>
+
+    <button id="menuBtn" class="md:hidden text-2xl" aria-label="Open menu">☰</button>
+  </div>
+
+  <div id="mobileMenu" class="hidden md:hidden px-6 pb-5 space-y-4 bg-[#faf7f2]">
+    <a href="#home" class="block">Home</a>
+    <a href="#shop" class="block">Shop</a>
+    <a href="#about" class="block">Our Story</a>
+    <a href="#contact" class="block">Contact</a>
+    <a id="mobileWhatsApp" href="#" target="_blank" class="block text-green-700 font-semibold">Chat on WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero min-h-[600px] md:min-h-[680px] flex items-center">
+  <div class="max-w-7xl mx-auto px-6 w-full py-24">
+    <div class="max-w-xl text-white reveal show">
+      <p class="uppercase tracking-[5px] text-sm mb-6 text-amber-200">
+        Handmade with love
+      </p>
+      <h1 class="heading text-5xl md:text-7xl leading-tight mb-6">
+        Beauty in Every Bead.
+      </h1>
+      <p class="text-lg text-stone-100 mb-9 leading-relaxed">
+        Discover beautifully handcrafted jewellery that celebrates
+        creativity, culture and individuality.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#shop" class="bg-white text-stone-900 px-8 py-4 rounded-full font-semibold hover:bg-amber-100 transition">
+          Explore Collection →
+        </a>
+        <a id="heroWhatsApp" href="#" target="_blank"
+           class="whatsapp text-white px-8 py-4 rounded-full font-semibold">
+          Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="py-10 bg-white">
+  <div class="max-w-6xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div><div class="text-2xl mb-2">✦</div><p class="font-semibold text-sm">Handcrafted</p></div>
+    <div><div class="text-2xl mb-2">♡</div><p class="font-semibold text-sm">Made with Love</p></div>
+    <div><div class="text-2xl mb-2">✧</div><p class="font-semibold text-sm">Unique Designs</p></div>
+    <div><div class="text-2xl mb-2">✓</div><p class="font-semibold text-sm">Personal Orders</p></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="uppercase tracking-[4px] text-amber-700 text-xs font-bold mb-4">Our collection</p>
+      <h2 class="heading text-4xl md:text-5xl mb-4">Find Your Favourite</h2>
+      <p class="text-stone-500">Handcrafted pieces to make every moment special.</p>
+    </div>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="flex justify-center flex-wrap gap-3 mb-10">
+      <button class="filter bg-stone-900 text-white px-6 py-2 rounded-full text-sm" data-category="all">All</button>
+      <button class="filter bg-white px-6 py-2 rounded-full text-sm" data-category="necklaces">Necklaces</button>
+      <button class="filter bg-white px-6 py-2 rounded-full text-sm" data-category="bracelets">Bracelets</button>
+      <button class="filter bg-white px-6 py-2 rounded-full text-sm" data-category="earrings">Earrings</button>
+      <button class="filter bg-white px-6 py-2 rounded-full text-sm" data-category="rings">Rings</button>
+      <button class="filter bg-white px-6 py-2 rounded-full text-sm" data-category="anklets">Anklets</button>
+      <button class="filter bg-white px-6 py-2 rounded-full text-sm" data-category="waistbeads">WaistBeads</button>
+    </div>
+
+    <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- PRODUCT 1 -->
+      <article class="product reveal bg-white rounded-2xl overflow-hidden shadow-sm" data-category="necklaces">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=85"
+               class="w-full h-80 object-cover" alt="Handmade necklace">
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-amber-700 uppercase tracking-widest mb-2">Necklaces</p>
+          <h3 class="heading text-2xl mb-2">Elegant Beaded Necklace</h3>
+          <p class="text-stone-500 text-sm mb-4">A beautiful statement piece for every occasion.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">KES 1,500</span>
+            <button onclick="buyProduct('Elegant Beaded Necklace','KES 1,500')"
+              class="bg-stone-900 text-white px-5 py-3 rounded-full text-sm hover:bg-amber-700 transition">
+              Buy Now →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 2 -->
+      <article class="product reveal bg-white rounded-2xl overflow-hidden shadow-sm" data-category="bracelets">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=85"
+               class="w-full h-80 object-cover" alt="Handmade bracelet">
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-amber-700 uppercase tracking-widest mb-2">Bracelets</p>
+          <h3 class="heading text-2xl mb-2">Classic Beaded Bracelet</h3>
+          <p class="text-stone-500 text-sm mb-4">A timeless accessory with a handmade touch.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">KES 650</span>
+            <button onclick="buyProduct('Classic Beaded Bracelet','KES 650')"
+              class="bg-stone-900 text-white px-5 py-3 rounded-full text-sm hover:bg-amber-700 transition">
+              Buy Now →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 3 -->
+      <article class="product reveal bg-white rounded-2xl overflow-hidden shadow-sm" data-category="earrings">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
+               class="w-full h-80 object-cover" alt="Handmade earrings">
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-amber-700 uppercase tracking-widest mb-2">Earrings</p>
+          <h3 class="heading text-2xl mb-2">Artisan Beaded Earrings</h3>
+          <p class="text-stone-500 text-sm mb-4">Beautiful details that complete your look.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">KES 800</span>
+            <button onclick="buyProduct('Artisan Beaded Earrings','KES 800')"
+              class="bg-stone-900 text-white px-5 py-3 rounded-full text-sm hover:bg-amber-700 transition">
+              Buy Now →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 1 -->
+      <article class="product reveal bg-white rounded-2xl overflow-hidden shadow-sm" data-category="necklaces">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=85"
+               class="w-full h-80 object-cover" alt="Handmade necklace">
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-amber-700 uppercase tracking-widest mb-2">Necklaces</p>
+          <h3 class="heading text-2xl mb-2">Elegant Beaded Necklace</h3>
+          <p class="text-stone-500 text-sm mb-4">A beautiful statement piece for every occasion.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">KES 1,500</span>
+            <button onclick="buyProduct('Elegant Beaded Necklace','KES 1,500')"
+              class="bg-stone-900 text-white px-5 py-3 rounded-full text-sm hover:bg-amber-700 transition">
+              Buy Now →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 2 -->
+      <article class="product reveal bg-white rounded-2xl overflow-hidden shadow-sm" data-category="bracelets">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=85"
+               class="w-full h-80 object-cover" alt="Handmade bracelet">
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-amber-700 uppercase tracking-widest mb-2">Bracelets</p>
+          <h3 class="heading text-2xl mb-2">Classic Beaded Bracelet</h3>
+          <p class="text-stone-500 text-sm mb-4">A timeless accessory with a handmade touch.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">KES 650</span>
+            <button onclick="buyProduct('Classic Beaded Bracelet','KES 650')"
+              class="bg-stone-900 text-white px-5 py-3 rounded-full text-sm hover:bg-amber-700 transition">
+              Buy Now →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 3 -->
+      <article class="product reveal bg-white rounded-2xl overflow-hidden shadow-sm" data-category="earrings">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
+               class="w-full h-80 object-cover" alt="Handmade earrings">
+        </div>
+        <div class="p-6">
+          <p class="text-xs text-amber-700 uppercase tracking-widest mb-2">Earrings</p>
+          <h3 class="heading text-2xl mb-2">Artisan Beaded Earrings</h3>
+          <p class="text-stone-500 text-sm mb-4">Beautiful details that complete your look.</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">KES 800</span>
+            <button onclick="buyProduct('Artisan Beaded Earrings','KES 800')"
+              class="bg-stone-900 text-white px-5 py-3 rounded-full text-sm hover:bg-amber-700 transition">
+              Buy Now →
+            </button>
+          </div>
+        </div>
+      </article>
+
+      
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 bg-[#eee5d9] px-5">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85"
+           class="rounded-2xl w-full h-[450px] object-cover" alt="Jewellery craftsmanship">
+    </div>
+    <div class="reveal">
+      <p class="uppercase tracking-[4px] text-amber-800 text-xs font-bold mb-4">Our story</p>
+      <h2 class="heading text-4xl md:text-5xl mb-6">Crafted by Hand. Worn with Love.</h2>
+      <p class="text-stone-600 leading-8 mb-6">
+        At Bead & Bloom, we believe every bead tells a story.
+        Our jewellery is thoughtfully handcrafted with creativity,
+        passion and attention to detail.
+      </p>
+      <p class="text-stone-600 leading-8 mb-8">
+        Whether you are dressing up for a special occasion or
+        looking for an everyday accessory, we have something
+        special waiting for you.
+      </p>
+      <a href="#contact" class="inline-block bg-stone-900 text-white px-8 py-4 rounded-full hover:bg-amber-800 transition">
+        Get in Touch →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-24 px-5 bg-white">
+  <div class="max-w-6xl mx-auto text-center reveal">
+    <p class="text-amber-700 text-xs uppercase tracking-[4px] mb-4">Happy customers</p>
+    <h2 class="heading text-4xl mb-12">Love in Every Detail</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-[#faf7f2] p-8 rounded-2xl">
+        <div class="text-amber-600 text-xl mb-4">★★★★★</div>
+        <p class="italic text-stone-600">"Absolutely beautiful! The attention to detail is amazing."</p>
+        <p class="mt-5 font-semibold">Happy Customer</p>
+      </div>
+      <div class="bg-[#faf7f2] p-8 rounded-2xl">
+        <div class="text-amber-600 text-xl mb-4">★★★★★</div>
+        <p class="italic text-stone-600">"I love my jewellery. Beautiful designs and lovely craftsmanship."</p>
+        <p class="mt-5 font-semibold">Happy Customer</p>
+      </div>
+      <div class="bg-[#faf7f2] p-8 rounded-2xl">
+        <div class="text-amber-600 text-xl mb-4">★★★★★</div>
+        <p class="italic text-stone-600">"My favourite accessories! I will definitely order again."</p>
+        <p class="mt-5 font-semibold">Happy Customer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-stone-900 text-white px-5">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <p class="text-amber-300 uppercase tracking-[4px] text-xs mb-5">Let's connect</p>
+    <h2 class="heading text-4xl md:text-5xl mb-6">Your Next Favourite Piece Awaits.</h2>
+    <p class="text-stone-300 leading-7 mb-9">
+      Have a question, want a custom design or ready to place an order?
+      We would love to hear from you.
+    </p>
+    <a id="contactWhatsApp" href="#" target="_blank"
+       class="whatsapp inline-flex items-center gap-3 px-9 py-4 rounded-full font-bold text-white">
+      <span>☘</span> Chat With Us on WhatsApp
+    </a>
+    <p class="text-stone-400 text-sm mt-5">Easy ordering. Personal service. Beautiful jewellery.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#171512] text-stone-400 px-5 py-10 text-center">
+  <a href="#" class="heading text-2xl text-white">Bead & Bloom</a>
+  <p class="text-sm mt-3">Handmade with love. Worn with confidence.</p>
+  <div class="flex justify-center gap-6 my-6 text-sm">
+    <a href="#home" class="hover:text-white">Home</a>
+    <a href="#shop" class="hover:text-white">Shop</a>
+    <a href="#about" class="hover:text-white">About</a>
+    <a href="#contact" class="hover:text-white">Contact</a>
+  </div>
+  <p class="text-xs">© <span id="year"></span> Bead & Bloom. All Rights Reserved.</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a id="floatingWhatsApp" href="#" target="_blank"
+   aria-label="Chat with us on WhatsApp"
+   class="fixed bottom-6 right-6 z-50 whatsapp text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-2xl">
+  ☎
+</a>
+
+<script>
+  // =====================================
+  // CHANGE THIS TO YOUR WHATSAPP NUMBER
+  // Example Kenya: 254712345678
+  // Do not include + or spaces.
+  // =====================================
+  const whatsappNumber = "254796651753";
+
+  function whatsappLink(message) {
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
+
+  // General WhatsApp links
+  const generalMessage = "Hello! I am interested in your handmade beadwork jewellery. Please share more details.";
+
+  ["navWhatsApp", "mobileWhatsApp", "heroWhatsApp",
+   "contactWhatsApp", "floatingWhatsApp"].forEach(id => {
+    document.getElementById(id).href = whatsappLink(generalMessage);
+  });
+
+  // Product ordering
+  function buyProduct(product, price) {
+    const message = `Hello! I would like to order:\n\nProduct: ${product}\nPrice: ${price}\n\nPlease share payment and delivery details.`;
+    window.open(whatsappLink(message), "_blank");
+  }
+
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+    menuBtn.textContent = mobileMenu.classList.contains("hidden") ? "☰" : "✕";
+  });
+
+  document.querySelectorAll("#mobileMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      menuBtn.textContent = "☰";
+    });
+  });
+
+  // Product category filtering
+  const filters = document.querySelectorAll(".filter");
+  const products = document.querySelectorAll(".product");
+
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      filters.forEach(btn => {
+        btn.classList.remove("bg-stone-900", "text-white");
+        btn.classList.add("bg-white");
+      });
+
+      button.classList.add("bg-stone-900", "text-white");
+      button.classList.remove("bg-white");
+
+      const category = button.dataset.category;
+
+      products.forEach(product => {
+        product.style.display =
+          category === "all" || product.dataset.category === category
+          ? "block" : "none";
+      });
+    });
+  });
+
+  // Scroll reveal animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // Dynamic copyright year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
